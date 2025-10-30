@@ -1,0 +1,46 @@
+# RAG system configuration
+# You can override values with environment variables referenced below
+
+postgres:
+  # e.g. postgresql+psycopg://user:pass@localhost:5432/langchain
+  connection: postgresql+psycopg://zhiwei:123456@localhost:5432/langchain
+  use_jsonb: true
+
+embeddings:
+  active: openai_large
+  options:
+    openai_large:
+      provider: openai
+      model: text-embedding-3-large
+      base_url: https://api.chatanywhere.tech/v1
+      api_key: sk-xxx
+      # api_key: OPENAI_API_KEY
+
+
+chat:
+  active: openai_gpt4o_mini
+  options:
+    openai_gpt4o_mini:
+      provider: openai
+      model: deepseek-chat
+      base_url: https://api.deepseek.com
+      api_key: sk-xxx
+      # api_key: DEEPSEEK_API_KEY
+
+
+splitter_defaults:
+  chunk_size: 800
+  chunk_overlap: 120
+  add_start_index: true
+
+retrieval_defaults:
+  k: 5
+
+ui:
+  # Initial categories; you can add more on the UI
+  categories:
+    - LLM量化
+    - LLM评测
+  data_dir: ./data
+
+
